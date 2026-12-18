@@ -7,7 +7,7 @@ $("#menu-toggle").addEventListener("click", () => menu.classList.toggle("open"))
 $$("#menu a").forEach((a) => a.addEventListener("click", () => menu.classList.remove("open")));
 
 // Typing effect
-const roles = ["Frontend Developer", "UI Designer", "Problem Solver"];
+const roles = ["Frontend Developer", "UI Designer", "Full Stack Developer"];
 const typed = $("#typed");
 let roleIdx = 0, charIdx = 0, deleting = false;
 
@@ -88,6 +88,25 @@ form.addEventListener("submit", (e) => {
   status.className = "ok";
   status.textContent = `Thanks, ${name.trim()}! Your message has been received.`;
   form.reset();
+});
+
+// Project image lightbox
+const lightbox = document.createElement("div");
+lightbox.className = "lightbox";
+lightbox.innerHTML = '<img alt="" />';
+document.body.append(lightbox);
+const lightboxImg = $("img", lightbox);
+
+$$(".card img").forEach((img) =>
+  img.addEventListener("click", () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add("open");
+  })
+);
+lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") lightbox.classList.remove("open");
 });
 
 $("#year").textContent = new Date().getFullYear();
