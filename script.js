@@ -99,7 +99,7 @@ const lightboxImg = $("img", lightbox);
 
 $$(".card img").forEach((img) =>
   img.addEventListener("click", () => {
-    lightboxImg.src = img.src;
+    lightboxImg.src = img.dataset.full;
     lightboxImg.alt = img.alt;
     lightbox.classList.add("open");
   })
